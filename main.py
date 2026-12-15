@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Print one funny note for a bathroom mirror."""
 
+import os
 from pathlib import Path
 
 NOTE = (
@@ -30,7 +31,7 @@ def write_note(text, folder):
 
 def run():
     line = validate_note(NOTE)
-    write_note(line, Path.cwd())
+    write_note(line, Path(os.environ.get("MAKEFUN_OUTPUT_DIR", ".")))
     print(line)
     return 0
 
